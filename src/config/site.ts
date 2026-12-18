@@ -250,5 +250,5 @@ export const nav = [
 export const facts = [
   { icon: "empresas", value: "+7", label: "Empresas" },
   { icon: "clientes", value: "+100", label: "Clientes" },
-  { icon: "cobertura", value: "Todo", label: "Paraguay" },
+  { icon: "cobertura", value: "Todo", label: "Paraguay", rowLabel: "Cobertura", rowValue: "Todo Paraguay" },
 ] as const;

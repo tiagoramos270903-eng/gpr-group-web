@@ -34,14 +34,20 @@ export function Hero() {
 
       {/* Cifras del grupo */}
       <div className="relative border-t border-white/10 bg-ink/75 backdrop-blur-sm">
-        <dl className="wrap grid grid-cols-3 divide-x divide-white/10">
+        <dl className="wrap grid divide-y divide-white/10 sm:grid-cols-3 sm:divide-x sm:divide-y-0">
           {facts.map((f) => {
             const Icon = factIcon[f.icon];
             return (
-              <div key={f.label} className="flex flex-col items-center py-5 text-center md:py-7">
-                <Icon className="size-6 text-white/80 md:size-7" strokeWidth={1.5} aria-hidden="true" />
-                <dt className="order-last mt-1.5 text-[13px] text-white/70 md:text-sm">{f.label}</dt>
-                <dd className="mt-2 text-[1.6rem] font-bold leading-none tracking-[-0.03em] md:text-[2.1rem]">{f.value}</dd>
+              <div key={f.label} className="flex items-center gap-3.5 py-3.5 sm:flex-col sm:gap-0 sm:py-7 sm:text-center">
+                <Icon className="size-5 shrink-0 text-white/70 sm:size-7 sm:text-white/80" strokeWidth={1.5} aria-hidden="true" />
+                <dt className="flex-1 text-[15px] text-white/70 sm:order-last sm:mt-1.5 sm:flex-none sm:text-sm">
+                  <span className="sm:hidden">{"rowLabel" in f ? f.rowLabel : f.label}</span>
+                  <span className="hidden sm:inline">{f.label}</span>
+                </dt>
+                <dd className="text-[1.3rem] font-bold leading-none tracking-[-0.02em] sm:mt-2 sm:text-[2.1rem] sm:tracking-[-0.03em]">
+                  <span className="sm:hidden">{"rowValue" in f ? f.rowValue : f.value}</span>
+                  <span className="hidden sm:inline">{f.value}</span>
+                </dd>
               </div>
             );
           })}
