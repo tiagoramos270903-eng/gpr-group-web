@@ -248,7 +248,7 @@ export const nav = [
  * Si cambian, se editan acá (icon: "empresas" | "clientes" | "cobertura").
  */
 export const facts = [
-  { icon: "empresas", value: "+7", label: "Empresas" },
-  { icon: "clientes", value: "+100", label: "Clientes" },
-  { icon: "cobertura", value: "Todo", label: "Paraguay", rowLabel: "Cobertura", rowValue: "Todo Paraguay" },
+  { icon: "empresas", value: "7+", label: "Empresas" },
+  { icon: "clientes", value: "100+", label: "Clientes" },
+  { icon: "cobertura", value: "Todo Paraguay", label: "Cobertura nacional" },
 ] as const;

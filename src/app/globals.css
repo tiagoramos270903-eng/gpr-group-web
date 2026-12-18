@@ -127,3 +127,12 @@ textarea.field { min-height: 112px; resize: vertical; line-height: 1.5; }
 
 /* Marco de dispositivo */
 .device-shadow { box-shadow: 0 30px 60px -30px rgba(0, 0, 0, 0.55); }
+
+/* Portada: palabra en plata, flecha que invita a bajar */
+.silver-text {
+  background: linear-gradient(180deg, #f2f3f5 0%, #c0c0c0 45%, #8e9198 100%);
+  -webkit-background-clip: text; background-clip: text; color: transparent;
+  padding-right: 0.08em; /* evita que la cursiva se corte */
+}
+@keyframes nudge { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(5px); } }
+.nudge { animation: nudge 2.4s ease-in-out infinite; }
