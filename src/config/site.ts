@@ -13,7 +13,7 @@ export const site = {
   tagline: "Construimos oportunidades. Impulsamos empresas.",
   description:
     "GPR Group es un grupo empresarial paraguayo. Servi Plus ofrece mantenimiento y servicios integrales; Webnex, desarrollo web y soluciones digitales. Pedí tu presupuesto por WhatsApp.",
-  url: clean(process.env.NEXT_PUBLIC_SITE_URL) || "https://gprgroup.com.py",
+  url: clean(process.env.NEXT_PUBLIC_SITE_URL) || "https://www.gprgrupo.com",
   /** WhatsApp comercial confirmado por Tiago (0987 122 917). La variable de entorno, si existe, lo reemplaza. */
   whatsapp: (clean(process.env.NEXT_PUBLIC_WHATSAPP_NUMBER) || "595987122917").replace(/\D/g, ""),
   email: clean(process.env.NEXT_PUBLIC_CONTACT_EMAIL),

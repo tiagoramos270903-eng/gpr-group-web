@@ -54,7 +54,7 @@ El número sale de `NEXT_PUBLIC_WHATSAPP_NUMBER` o, si está vacía, del valor e
 ## Pendiente antes de publicar
 
 - [x] Número de WhatsApp comercial de GPR Group (0987 122 917).
-- [ ] Dominio definitivo (`NEXT_PUBLIC_SITE_URL`).
+- [x] Dominio definitivo: www.gprgrupo.com (GoDaddy → Vercel).
 - [ ] Logotipos oficiales de GPR Group, Servi Plus, Webnex y de las marcas del ecosistema (hoy son versiones provisorias en SVG/texto en `src/components/ui/Logo.tsx` y `src/components/home/Ecosystem.tsx`).
 - [ ] Estado de cada marca del ecosistema (`status` en `src/config/site.ts`).
 - [ ] Fotografías propias. Las actuales son de Unsplash (licencia libre) e ilustrativas: ninguna muestra personal, oficinas ni clientes reales de GPR Group.
