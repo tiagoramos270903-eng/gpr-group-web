@@ -6,6 +6,7 @@ export const serviceIcon: Record<string, LucideIcon> = {
   "Jardinería y áreas verdes": Sprout,
   "Mantenimiento de piscinas": Waves,
   "Fumigación y control sanitario": ShieldCheck,
+  "Fumigación y control de plagas": ShieldCheck,
   "Servicios generales": Wrench,
   "Páginas web corporativas": Monitor,
   "Tiendas online": ShoppingCart,

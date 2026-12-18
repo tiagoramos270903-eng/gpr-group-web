@@ -1,16 +1,15 @@
 import { Reveal } from "./Reveal";
 
-export function SectionHead({ eyebrow, title, text, center, accent }: { eyebrow?: string; title: string; text?: string; center?: boolean; accent?: string }) {
+export function SectionHead({ eyebrow, title, text, accent, dark }: { eyebrow?: string; title: string; text?: string; accent?: string; dark?: boolean }) {
   return (
-    <Reveal className={center ? "mx-auto max-w-2xl text-center" : "max-w-2xl"}>
+    <Reveal className="max-w-2xl">
       {eyebrow && (
-        <p className={`eyebrow flex items-center gap-2 text-mute ${center ? "justify-center" : ""}`}>
-          {accent && <span className="h-3 w-1 rounded-full" style={{ background: accent }} />}
+        <p className={`kicker ${dark ? "text-white/50" : "text-mute"}`} style={accent ? ({ "--kicker-line": accent } as React.CSSProperties) : undefined}>
           {eyebrow}
         </p>
       )}
-      <h2 className="mt-3 text-[1.9rem] font-extrabold leading-tight tracking-[-0.03em] text-ink md:text-[2.4rem]">{title}</h2>
-      {text && <p className="mt-3 text-[1.02rem] leading-relaxed text-mute md:text-lg">{text}</p>}
+      <h2 className={`h2 mt-4 ${dark ? "text-white" : "text-ink"}`}>{title}</h2>
+      {text && <p className={`lead mt-4 ${dark ? "text-white/65" : "text-mute"}`}>{text}</p>}
     </Reveal>
   );
 }

@@ -1,17 +1,18 @@
 import type { Metadata } from "next";
 import Image from "next/image";
-import { ArrowUpRight, Check } from "lucide-react";
+import { ArrowRight, ArrowUpRight, Check } from "lucide-react";
 import { webnex } from "@/config/site";
 import { UnitHero } from "@/components/ui/UnitHero";
 import { SectionHead } from "@/components/ui/SectionHead";
 import { Reveal } from "@/components/ui/Reveal";
+import { Laptop, Phone } from "@/components/ui/Devices";
 import { HowItWorks } from "@/components/home/HowItWorks";
 import { ClosingCta } from "@/components/home/ClosingCta";
 import { QuoteButton } from "@/components/quote/QuoteProvider";
 
 export const metadata: Metadata = {
   title: "Webnex · Desarrollo web y soluciones digitales",
-  description: "Páginas web corporativas, tiendas online, rediseño de sitios y proyectos digitales a medida para empresas de Paraguay.",
+  description: "Páginas web corporativas, tiendas online, rediseño y mantenimiento web y soluciones digitales a medida para empresas de Paraguay.",
   alternates: { canonical: "/webnex" },
   openGraph: { url: "/webnex", title: "Webnex · Desarrollo web y soluciones digitales | GPR Group" },
 };
@@ -28,44 +29,52 @@ const included = [
 ];
 
 export default function WebnexPage() {
+  const hasDemos = Boolean(webnex.siteUrl);
   return (
     <>
       <UnitHero
         unit="webnex"
         title="Páginas web y soluciones digitales para empresas."
         text="Sitios corporativos, tiendas online y herramientas a medida. Cada proyecto se adapta al rubro y a lo que la empresa necesita lograr."
-        image="/images/webnex.webp"
-        imageAlt="Laptop con un panel de métricas sobre una mesa oscura"
-        secondary={{ href: "#portafolio", label: "Ver proyectos" }}
-        tint="radial-gradient(80% 70% at 85% 25%, rgba(123,108,246,0.16), transparent 60%), linear-gradient(160deg, #121219 0%, #0c0d0f 55%)"
+        secondary={{ href: "#servicios", label: "Ver servicios" }}
+        tint="radial-gradient(70% 60% at 85% 30%, rgba(123,108,246,0.2), transparent 65%), #101113"
+        visual={
+          <figure>
+            <div className="relative pb-[9%] pr-[12%]">
+              <Laptop src="/images/webnex-laptop.webp" alt="Sitio web de Webnex abierto en una laptop" sizes="(min-width: 1024px) 45vw, 90vw" priority />
+              <div className="absolute bottom-0 right-0 w-[26%] min-w-[92px] max-w-[180px]">
+                <Phone src="/images/webnex-phone.webp" alt="Demo de página web para una empresa de limpieza, vista en celular" sizes="180px" />
+              </div>
+            </div>
+            <figcaption className="mt-4 text-xs text-white/45">Laptop: sitio de Webnex. Celular: demo para el rubro limpieza (marca ficticia).</figcaption>
+          </figure>
+        }
       />
 
       {/* Servicios */}
-      <section id="servicios" className="bg-paper py-16 md:py-24">
+      <section id="servicios" className="bg-white py-16 md:py-28">
         <div className="wrap">
           <SectionHead eyebrow="Servicios" accent={VIOLET} title="Qué desarrollamos" />
-          <div className="mt-10 grid gap-5 sm:grid-cols-2">
+          <div className="mt-12 grid gap-x-6 gap-y-12 sm:grid-cols-2 lg:grid-cols-4">
             {webnex.services.map((s, i) => (
-              <Reveal as="article" key={s.id} delay={(i % 2) * 100} className="group grid overflow-hidden rounded-2xl bg-white shadow-[0_10px_36px_-22px_rgba(12,13,15,0.35)] lg:grid-cols-[0.9fr_1.1fr]">
-                <div className="relative aspect-[16/10] overflow-hidden lg:aspect-auto lg:min-h-[230px]">
-                  <Image src={s.image} alt={s.alt} fill sizes="(min-width: 1024px) 25vw, (min-width: 640px) 50vw, 100vw" className="object-cover grayscale-[35%] transition-all duration-[1.2s] ease-[var(--ease-soft)] group-hover:scale-[1.04] group-hover:grayscale-0" />
+              <Reveal as="article" key={s.id} delay={(i % 4) * 70}>
+                <div className="relative aspect-[4/3] overflow-hidden bg-paper">
+                  <Image src={s.image} alt={s.alt} fill sizes="(min-width: 1024px) 25vw, (min-width: 640px) 50vw, 100vw" className="object-cover" />
                 </div>
-                <div className="flex flex-col justify-center p-5 md:p-7">
-                  <h3 className="flex items-center gap-2.5 text-lg font-extrabold tracking-tight text-ink">
-                    <span className="h-4 w-1 rounded-full" style={{ background: VIOLET }} />{s.title}
-                  </h3>
-                  <p className="mt-2 text-[0.95rem] leading-relaxed text-mute">{s.text}</p>
-                </div>
+                <h3 className="mt-5 flex items-center gap-3 text-[1.05rem] font-bold tracking-[-0.015em] text-ink">
+                  <span className="h-4 w-[3px]" style={{ background: VIOLET }} />{s.title}
+                </h3>
+                <p className="mt-2 text-[0.95rem] leading-relaxed text-mute">{s.text}</p>
               </Reveal>
             ))}
           </div>
 
-          <Reveal className="mt-8 rounded-2xl border border-black/[0.07] bg-white p-6 md:p-8">
-            <p className="font-extrabold text-ink">En todos los proyectos</p>
-            <ul className="mt-4 grid gap-x-8 gap-y-3 sm:grid-cols-2 lg:grid-cols-3">
+          <Reveal className="mt-16 grid gap-6 border-t border-line pt-8 lg:grid-cols-[260px_1fr] lg:gap-10">
+            <p className="font-bold text-ink">En todos los proyectos</p>
+            <ul className="grid gap-x-8 gap-y-3 sm:grid-cols-2 lg:grid-cols-3">
               {included.map((t) => (
                 <li key={t} className="flex items-start gap-3 text-[0.95rem] text-[#3b3e44]">
-                  <Check className="mt-0.5 size-4 shrink-0" strokeWidth={2.5} style={{ color: VIOLET }} /> {t}
+                  <Check className="mt-0.5 size-4 shrink-0" strokeWidth={2.2} style={{ color: VIOLET }} /> {t}
                 </li>
               ))}
             </ul>
@@ -73,70 +82,56 @@ export default function WebnexPage() {
         </div>
       </section>
 
-      {/* Portafolio real */}
-      <section id="portafolio" className="bg-white py-16 md:py-24">
-        <div className="wrap">
-          <SectionHead eyebrow="Portafolio" accent={VIOLET} title="Proyectos realizados" text="Sitios hechos para marcas reales." />
-          <div className="mt-10 grid gap-5 md:grid-cols-2">
-            {webnex.realProjects.map((p, i) => (
-              <Reveal as="article" key={p.id} delay={i * 100} className="overflow-hidden rounded-2xl border border-black/[0.07] bg-paper">
-                <div className="relative grid aspect-[16/10] place-items-center bg-gradient-to-br from-[#1b1d22] to-ink">
-                  <span className="text-3xl font-black tracking-[-0.03em] text-white/90 md:text-4xl">{p.name}</span>
-                  <span className="absolute bottom-3 left-3 rounded-full bg-white/10 px-2.5 py-1 text-[11px] font-semibold text-white/70">Captura pendiente</span>
-                </div>
-                <div className="flex items-center justify-between gap-4 p-5 md:p-6">
-                  <div>
-                    <p className="text-lg font-extrabold text-ink">{p.name}</p>
-                    <p className="mt-0.5 text-sm text-mute">{p.category}</p>
-                  </div>
-                  {p.url && (
-                    <a href={p.url} target="_blank" rel="noopener noreferrer" className="btn btn-outline min-h-11 shrink-0 px-4 text-sm">
-                      Visitar <ArrowUpRight className="size-4" />
-                    </a>
-                  )}
-                </div>
-              </Reveal>
-            ))}
+      {/* Proyectos reales */}
+      <section id="portafolio" className="bg-paper py-16 md:py-24">
+        <div className="wrap grid gap-8 lg:grid-cols-12 lg:gap-14">
+          <div className="lg:col-span-5">
+            <SectionHead eyebrow="Proyectos" accent={VIOLET} title="Proyectos realizados" text="Sitios hechos para marcas reales." />
           </div>
-        </div>
-      </section>
-
-      {/* Demos */}
-      <section className="bg-ink py-16 text-white md:py-24" aria-labelledby="demos">
-        <div className="wrap">
-          <Reveal className="max-w-2xl">
-            <p className="eyebrow flex items-center gap-2 text-white/50"><span className="h-3 w-1 rounded-full" style={{ background: VIOLET }} />Demostraciones</p>
-            <h2 id="demos" className="mt-3 text-[1.9rem] font-extrabold leading-tight tracking-[-0.03em] md:text-[2.4rem]">Mirá cómo podría verse la web de tu rubro</h2>
-            <p className="mt-3 leading-relaxed text-white/65">
-              Son demos de diseño con marcas ficticias, no clientes. Sirven para tomar ideas antes de pedir tu proyecto.
-            </p>
-          </Reveal>
-          <ul className="mt-8 grid gap-2.5 sm:grid-cols-2 lg:grid-cols-4">
-            {webnex.demos.map((d, i) => (
-              <Reveal as="li" key={d.slug} delay={(i % 4) * 60}>
-                <a
-                  href={`${webnex.siteUrl}/proyectos/${d.slug}`} target="_blank" rel="noopener noreferrer"
-                  className="group flex min-h-[64px] items-center justify-between gap-3 rounded-xl border border-white/10 bg-coal px-4 transition-colors hover:border-white/30"
-                >
-                  <span>
-                    <span className="block font-bold">{d.label}</span>
-                    <span className="text-xs font-semibold uppercase tracking-[0.1em] text-white/40">Demo</span>
-                  </span>
-                  <ArrowUpRight className="size-5 text-white/50 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-white" />
-                </a>
+          <ul className="border-t border-black/10 lg:col-span-7">
+            {webnex.realProjects.map((p, i) => (
+              <Reveal as="li" key={p.id} delay={i * 80} className="flex min-h-[84px] items-center justify-between gap-4 border-b border-black/10 py-4">
+                <div>
+                  <p className="text-lg font-bold text-ink">{p.name}</p>
+                  <p className="mt-0.5 text-sm text-mute">{p.category}</p>
+                </div>
+                {p.url && (
+                  <a href={p.url} target="_blank" rel="noopener noreferrer" className="text-link shrink-0 text-sm text-ink">
+                    Visitar <ArrowUpRight className="size-4" />
+                  </a>
+                )}
               </Reveal>
             ))}
           </ul>
-          <Reveal className="mt-8 flex flex-col gap-3 sm:flex-row">
-            <a href={`${webnex.siteUrl}/proyectos`} target="_blank" rel="noopener noreferrer" className="btn btn-ghost">
-              Ver todos los rubros <ArrowUpRight className="size-4" />
-            </a>
-            <QuoteButton preset="webnex" className="btn btn-light">Pedir un proyecto personalizado</QuoteButton>
-          </Reveal>
         </div>
       </section>
 
-      <HowItWorks top />
+      {/* Demos: solo cuando está confirmado el dominio de Webnex */}
+      {hasDemos && (
+        <section className="bg-ink py-16 text-white md:py-24" aria-labelledby="demos">
+          <div className="wrap">
+            <SectionHead dark eyebrow="Demostraciones" accent={VIOLET} title="Mirá cómo podría verse la web de tu rubro" text="Son demos de diseño con marcas ficticias, no clientes. Sirven para tomar ideas antes de pedir tu proyecto." />
+            <ul className="mt-10 grid border-t border-white/10 sm:grid-cols-2 lg:grid-cols-4">
+              {webnex.demos.map((d) => (
+                <li key={d.slug} className="border-b border-white/10">
+                  <a href={`${webnex.siteUrl}/proyectos/${d.slug}`} target="_blank" rel="noopener noreferrer" className="group flex min-h-[64px] items-center justify-between gap-3 pr-4">
+                    <span className="font-semibold">{d.label}</span>
+                    <ArrowUpRight className="size-4 text-white/45 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-white" />
+                  </a>
+                </li>
+              ))}
+            </ul>
+            <div className="mt-8 flex flex-col gap-3 min-[460px]:flex-row">
+              <a href={`${webnex.siteUrl}/proyectos`} target="_blank" rel="noopener noreferrer" className="btn btn-ghost">
+                Ver todos los rubros <ArrowUpRight className="size-4" />
+              </a>
+              <QuoteButton preset="webnex" className="btn btn-light">Pedir un proyecto <ArrowRight className="arrow size-4" /></QuoteButton>
+            </div>
+          </div>
+        </section>
+      )}
+
+      <HowItWorks />
       <ClosingCta
         id="contacto-webnex"
         preset="webnex"

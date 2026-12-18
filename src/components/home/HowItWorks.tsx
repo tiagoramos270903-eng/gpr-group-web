@@ -1,43 +1,42 @@
-import { ClipboardList, LayoutTemplate, ChevronRight } from "lucide-react";
 import { Reveal } from "@/components/ui/Reveal";
-import { WhatsappIcon } from "@/components/ui/WhatsappIcon";
 import { QuoteButton } from "@/components/quote/QuoteProvider";
+import { ArrowRight } from "lucide-react";
 
 const steps = [
-  { n: "01", title: "Completá tu solicitud", text: "Contanos qué necesita tu empresa.", Icon: ClipboardList },
-  { n: "02", title: "Armamos tu propuesta", text: "Diseñamos una solución y un presupuesto a medida.", Icon: LayoutTemplate },
-  { n: "03", title: "Recibila por WhatsApp", text: "Te enviamos todos los detalles para evaluar y avanzar.", Icon: WhatsappIcon },
+  { title: "Contanos qué necesitás", text: "Completá el formulario con el servicio, tu empresa y lo que buscás. Lleva un par de minutos." },
+  { title: "Preparamos tu propuesta", text: "Revisamos el pedido y, si hace falta, coordinamos una visita o una llamada para ajustar detalles." },
+  { title: "Recibí tu presupuesto por WhatsApp", text: "Te enviamos el detalle por el mismo chat para que lo evalúes y decidas con tranquilidad." },
 ];
 
-export function HowItWorks({ top = false }: { top?: boolean }) {
+export function HowItWorks({ dark = false }: { dark?: boolean }) {
+  const muted = dark ? "text-white/60" : "text-mute";
   return (
-    <section className={`bg-paper ${top ? "pt-16 md:pt-24" : ""} pb-16 md:pb-24`} aria-labelledby="como-funciona">
+    <section className={`${dark ? "bg-ink text-white" : "bg-paper text-ink"} py-16 md:py-28`} aria-labelledby="como-trabajamos">
       <div className="wrap">
-        <Reveal className="rounded-2xl border border-black/[0.06] bg-white p-6 md:p-8 lg:grid lg:grid-cols-[250px_1fr] lg:items-center lg:gap-10">
-          <div className="lg:border-r lg:border-black/[0.08] lg:pr-8">
-            <h2 id="como-funciona" className="text-2xl font-extrabold tracking-[-0.02em] text-ink">¿Cómo funciona?</h2>
-            <p className="mt-1.5 text-[0.95rem] text-mute">Te ayudamos a transformar tu idea en una solución real.</p>
+        <Reveal className="flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
+          <div>
+            <p className={`kicker ${muted}`}>Cómo trabajamos</p>
+            <h2 id="como-trabajamos" className="h2 mt-4 max-w-[20ch]">Tres pasos, sin vueltas.</h2>
           </div>
-          <ol className="mt-7 grid gap-6 md:grid-cols-3 md:gap-4 lg:mt-0">
-            {steps.map(({ n, title, text, Icon }, i) => (
-              <li key={n} className="relative flex items-start gap-4 md:pr-6">
-                <span className="grid size-11 shrink-0 place-items-center rounded-full bg-ink text-sm font-extrabold text-white">{n}</span>
-                <div className="min-w-0">
-                  <p className="flex items-center gap-2 font-bold text-ink">
-                    <Icon className="size-[18px] shrink-0 text-mute" strokeWidth={1.6} /> {title}
-                  </p>
-                  <p className="mt-1 text-sm leading-snug text-mute">{text}</p>
-                </div>
-                {i < steps.length - 1 && <ChevronRight className="absolute right-0 top-3 hidden size-5 text-black/25 md:block" />}
-              </li>
-            ))}
-          </ol>
-        </Reveal>
-        <div className="mt-6 flex justify-center">
-          <QuoteButton className="btn btn-dark px-6">
-            <WhatsappIcon className="size-5" /> Empezar mi solicitud
+          <QuoteButton className={`text-link self-start text-sm md:self-auto ${dark ? "text-white" : "text-ink"}`}>
+            Empezar mi solicitud <ArrowRight className="size-4" />
           </QuoteButton>
-        </div>
+        </Reveal>
+
+        <Reveal as="ol" className="relative mt-10 grid gap-8 md:mt-16 md:grid-cols-3 md:gap-10">
+          {/* Línea que une los pasos: vertical en celular, horizontal en computadora */}
+          <span aria-hidden="true" className={`absolute bottom-6 left-[11px] top-3 w-px md:hidden ${dark ? "bg-white/15" : "bg-black/15"}`} />
+          <span aria-hidden="true" className={`grow-line absolute left-0 right-0 top-[11px] hidden h-px md:block ${dark ? "bg-white/20" : "bg-black/15"}`} />
+          {steps.map((s, i) => (
+            <li key={s.title} className="relative pl-10 md:pl-0">
+              <span className={`absolute left-0 top-0 grid size-[23px] place-items-center rounded-full border text-[11px] font-bold tabular-nums md:relative ${dark ? "border-white/40 bg-ink text-white" : "border-ink bg-paper text-ink"}`}>
+                {i + 1}
+              </span>
+              <h3 className="text-[1.1rem] font-bold tracking-[-0.015em] md:mt-7 md:text-[1.2rem]">{s.title}</h3>
+              <p className={`mt-2 max-w-[34ch] text-[0.95rem] leading-relaxed ${muted}`}>{s.text}</p>
+            </li>
+          ))}
+        </Reveal>
       </div>
     </section>
   );

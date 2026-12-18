@@ -12,7 +12,7 @@ export default function Privacidad() {
   return (
     <section className="bg-paper pt-[var(--nav-h)]">
       <div className="wrap max-w-3xl py-14 md:py-20">
-        <p className="eyebrow text-mute">GPR Group</p>
+        <p className="kicker text-mute">GPR Group</p>
         <h1 className="mt-3 text-[2.2rem] font-extrabold tracking-[-0.03em] text-ink">Política de privacidad</h1>
         <div className="mt-8 space-y-6 leading-relaxed text-[#3b3e44] [&_h2]:mt-10 [&_h2]:text-lg [&_h2]:font-extrabold [&_h2]:text-ink">
           <p>Esta página explica qué datos recibimos cuando usás este sitio y para qué los usamos.</p>

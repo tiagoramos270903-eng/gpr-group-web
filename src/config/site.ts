@@ -10,9 +10,9 @@ const clean = (v?: string) => (v ?? "").trim();
 export const site = {
   name: "GPR Group",
   country: "Paraguay",
-  tagline: "Construimos oportunidades. Impulsamos empresas.",
+  tagline: "Un grupo. Múltiples soluciones.",
   description:
-    "GPR Group es un grupo empresarial paraguayo. Servi Plus ofrece mantenimiento y servicios integrales; Webnex, desarrollo web y soluciones digitales. Pedí tu presupuesto por WhatsApp.",
+    "Grupo empresarial paraguayo. Servi Plus: limpieza, jardinería, piscinas y fumigación para empresas. Webnex: páginas web, tiendas online y soluciones digitales. Pedí tu presupuesto por WhatsApp.",
   url: clean(process.env.NEXT_PUBLIC_SITE_URL) || "https://www.gprgrupo.com",
   /** WhatsApp comercial confirmado por Tiago (0987 122 917). La variable de entorno, si existe, lo reemplaza. */
   whatsapp: (clean(process.env.NEXT_PUBLIC_WHATSAPP_NUMBER) || "595987122917").replace(/\D/g, ""),
@@ -53,28 +53,27 @@ export const units: Unit[] = [
     id: "servi-plus",
     name: "Servi Plus",
     href: "/servi-plus",
-    summary: "Mantenimiento y servicios integrales para empresas e instituciones.",
-    short: "Servicios integrales y mantenimiento.",
-    accent: "#2f8f4e",
-    image: "/images/serviplus.webp",
-    imageAlt: "Operaria de limpieza con guantes limpiando una ventana",
+    summary: "Mantenimiento de instalaciones para empresas, instituciones y hogares. Un solo proveedor para que tu espacio funcione todos los días.",
+    short: "Mantenimiento y servicios integrales.",
+    accent: "#2f8a4c",
+    image: "/images/empresas.webp",
+    imageAlt: "Oficina corporativa amplia, ordenada y con luz natural",
     services: [
       "Limpieza integral",
       "Jardinería y áreas verdes",
       "Mantenimiento de piscinas",
-      "Fumigación y control sanitario",
-      "Servicios generales",
+      "Fumigación y control de plagas",
     ],
   },
   {
     id: "webnex",
     name: "Webnex",
     href: "/webnex",
-    summary: "Desarrollo web y soluciones digitales para empresas.",
+    summary: "Páginas web y herramientas digitales pensadas para el rubro de cada empresa, rápidas y cómodas de usar desde el celular.",
     short: "Desarrollo web y soluciones digitales.",
     accent: "#7b6cf6",
-    image: "/images/webnex.webp",
-    imageAlt: "Laptop con un panel de métricas sobre una mesa oscura",
+    image: "/images/webnex-laptop.webp",
+    imageAlt: "Sitio web de Webnex en una laptop",
     services: [
       "Páginas web corporativas",
       "Tiendas online",
@@ -113,7 +112,7 @@ export const serviPlus = {
     },
     {
       id: "fumigacion",
-      title: "Fumigación y control sanitario",
+      title: "Fumigación y control de plagas",
       text: "Control de plagas y desinfección de ambientes, coordinado según el tipo de lugar y su uso.",
       image: "/images/fumigacion.webp",
       alt: "Mano con guante aplicando un producto con rociador",
@@ -149,33 +148,37 @@ export const serviPlus = {
 /* ───────────────────────── Webnex ───────────────────────── */
 
 export const webnex = {
-  /** Sitio de Webnex con el catálogo de demos. PENDIENTE: confirmar que esté publicado. */
-  siteUrl: "https://webnex.com.py",
+  /**
+   * Sitio de Webnex con el catálogo de demos (/proyectos/<slug>).
+   * PENDIENTE: confirmar el dominio publicado (¿https://www.webnexpy.com?).
+   * Vacío = no se muestran enlaces a las demos, para no publicar enlaces rotos.
+   */
+  siteUrl: "",
   services: [
     {
       id: "corporativa",
-      title: "Desarrollo web corporativo",
+      title: "Páginas web corporativas",
       text: "Una página clara que explica qué hace tu empresa, muestra tus servicios y facilita el contacto.",
       image: "/images/web-corporativa.webp",
       alt: "Laptop con código sobre un escritorio blanco",
     },
     {
       id: "tienda",
-      title: "Comercio electrónico",
+      title: "Tiendas online",
       text: "Tienda online con catálogo, carrito y pedidos, pensada para comprar cómodo desde el celular.",
       image: "/images/tienda-online.webp",
       alt: "Persona pagando con tarjeta desde una laptop",
     },
     {
       id: "rediseno",
-      title: "Rediseño de sitios web",
-      text: "Si tu página quedó vieja o no funciona bien en celular, la ordenamos y la actualizamos.",
+      title: "Rediseño y mantenimiento web",
+      text: "Si tu página quedó vieja o no funciona bien en celular, la ordenamos, la actualizamos y la mantenemos al día.",
       image: "/images/rediseno.webp",
       alt: "Persona usando celular y laptop al mismo tiempo",
     },
     {
       id: "personalizado",
-      title: "Proyectos personalizados",
+      title: "Soluciones digitales personalizadas",
       text: "Reservas, turnos, presupuestos, paneles internos u otra función que tu negocio necesite.",
       image: "/images/personalizado.webp",
       alt: "Equipo trabajando con varias laptops sobre una mesa",
@@ -227,7 +230,7 @@ export const ecosystem: EcoBrand[] = [
 export const values = [
   { title: "Innovación", text: "Buscamos formas más simples y mejores de resolver lo de siempre." },
   { title: "Profesionalismo", text: "Cumplimos lo que acordamos, con orden y comunicación clara." },
-  { title: "Compromiso", text: "Cada cliente tiene un responsable que responde y da seguimiento." },
+  { title: "Compromiso", text: "Damos seguimiento a cada pedido hasta cerrarlo." },
   { title: "Visión empresarial", text: "Pensamos cada servicio en función de cómo ayuda a tu negocio." },
   { title: "Calidad", text: "Revisamos el trabajo antes de darlo por terminado." },
   { title: "Crecimiento sostenible", text: "Preferimos relaciones largas a ventas de una sola vez." },
@@ -235,7 +238,14 @@ export const values = [
 
 export const nav = [
   { label: "Inicio", href: "/" },
-  { label: "Empresas", href: "/#soluciones" },
-  { label: "Nosotros", href: "/#nosotros" },
+  { label: "Nuestras soluciones", href: "/#soluciones" },
+  { label: "Sobre GPR Group", href: "/#nosotros" },
   { label: "Contacto", href: "/#contacto" },
+];
+
+/** Datos verificables que se muestran bajo la portada. Sin cifras inventadas. */
+export const facts = [
+  { label: "Unidades de negocio", value: "Servi Plus · Webnex" },
+  { label: "Cobertura", value: "Asunción · Ciudad del Este" },
+  { label: "Presupuestos", value: "A medida, por WhatsApp" },
 ];

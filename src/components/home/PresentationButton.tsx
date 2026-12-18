@@ -27,13 +27,13 @@ export function PresentationButton({ className = "" }: { className?: string }) {
   return (
     <>
       <button type="button" onClick={() => setOpen(true)} className={className} aria-haspopup="dialog">
-        <PlayCircle className="size-5" strokeWidth={1.75} /> Ver presentación
+        <PlayCircle className="size-4" strokeWidth={1.75} /> Ver presentación corporativa
       </button>
       {open && (
         <div className="fixed inset-0 z-[80] grid place-items-center p-4" role="dialog" aria-modal="true" aria-label="Presentación corporativa">
           <div className="fade-in absolute inset-0 bg-ink/80 backdrop-blur-sm" onClick={() => setOpen(false)} />
-          <div className={`sheet-in relative w-full overflow-hidden rounded-2xl bg-coal text-white shadow-2xl ${url ? "max-w-5xl" : "max-w-md"}`}>
-            <button type="button" onClick={() => setOpen(false)} className="absolute right-2 top-2 z-10 grid size-11 place-items-center rounded-full bg-ink/60 text-white hover:bg-ink" aria-label="Cerrar presentación" autoFocus>
+          <div className={`sheet-in relative w-full overflow-hidden rounded-[6px] bg-coal text-white ${url ? "max-w-5xl" : "max-w-md"}`}>
+            <button type="button" onClick={() => setOpen(false)} className="absolute right-2 top-2 z-10 grid size-11 place-items-center bg-ink/60 text-white hover:bg-ink" aria-label="Cerrar presentación" autoFocus>
               <X className="size-5" />
             </button>
             {url ? (
@@ -43,7 +43,7 @@ export function PresentationButton({ className = "" }: { className?: string }) {
             ) : (
               <div className="p-7 pt-10">
                 <p className="eyebrow text-white/50">Presentación corporativa</p>
-                <p className="mt-2 text-xl font-extrabold tracking-tight">Estamos terminando la presentación</p>
+                <p className="mt-2 text-xl font-bold tracking-tight">Estamos terminando la presentación</p>
                 <p className="mt-3 text-[15px] leading-relaxed text-white/70">
                   Si querés recibirla, pedila junto con tu presupuesto y te la enviamos por WhatsApp.
                 </p>

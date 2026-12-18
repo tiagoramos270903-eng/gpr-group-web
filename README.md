@@ -1,6 +1,6 @@
 # GPR Group — sitio oficial
 
-Sitio corporativo de GPR Group con sus dos unidades de negocio (Servi Plus y Webnex) y un formulario de presupuesto en 4 pasos que termina en WhatsApp.
+Sitio corporativo de GPR Group con sus dos unidades de negocio (Servi Plus y Webnex). El formulario de presupuesto está en la sección Contacto del inicio y en una ventana que se abre desde cualquier botón; las preguntas cambian según el servicio y al final abre WhatsApp con el mensaje ya escrito.
 
 Se publica en Vercel: importar este repositorio y tocar Deploy (Vercel detecta Next.js solo, no hace falta cambiar ninguna opción).
 

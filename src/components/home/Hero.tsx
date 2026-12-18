@@ -1,36 +1,46 @@
 import Image from "next/image";
 import { ArrowRight } from "lucide-react";
-import { PresentationButton } from "./PresentationButton";
+import { facts } from "@/config/site";
+import { QuoteButton } from "@/components/quote/QuoteProvider";
 
 export function Hero() {
   return (
-    <section className="relative isolate overflow-hidden bg-ink pt-[var(--nav-h)] text-white">
+    <section className="relative isolate overflow-hidden bg-ink text-white">
       <div className="absolute inset-0 -z-10">
         <Image
-          src="/images/hero.webp" alt="" fill priority sizes="100vw"
-          className="settle object-cover object-[70%_center] opacity-80"
+          src="/images/hero.webp" alt="" fill priority sizes="100vw" quality={80}
+          className="settle object-cover object-[60%_center]"
         />
-        {/* Oscurece la izquierda para que el texto se lea; la foto respira a la derecha */}
-        <div className="absolute inset-0 bg-[linear-gradient(90deg,rgba(12,13,15,0.96)_0%,rgba(12,13,15,0.82)_38%,rgba(12,13,15,0.35)_75%,rgba(12,13,15,0.2)_100%)] max-md:bg-[linear-gradient(180deg,rgba(12,13,15,0.55)_0%,rgba(12,13,15,0.78)_55%,rgba(12,13,15,0.96)_100%)]" />
-        <div className="absolute inset-x-0 bottom-0 h-24 bg-gradient-to-t from-ink/60 to-transparent" />
+        <div className="absolute inset-0 bg-[linear-gradient(180deg,rgba(16,17,19,0.55)_0%,rgba(16,17,19,0.35)_35%,rgba(16,17,19,0.92)_100%)] md:bg-[linear-gradient(90deg,rgba(16,17,19,0.94)_0%,rgba(16,17,19,0.7)_42%,rgba(16,17,19,0.2)_100%)]" />
       </div>
 
-      <div className="wrap flex min-h-[min(640px,calc(88svh-var(--nav-h)))] flex-col justify-center py-16 md:min-h-[min(620px,calc(80svh-var(--nav-h)))] md:py-20">
-        <p className="eyebrow rise text-white/85">GPR Group <span className="mx-1.5 text-white/40">|</span> Paraguay</p>
-        <h1 className="rise mt-4 max-w-[15ch] text-[2.5rem] font-extrabold leading-[1.04] tracking-[-0.035em] sm:text-5xl md:text-[3.7rem]" style={{ animationDelay: "80ms" }}>
-          Construimos oportunidades. Impulsamos empresas.
+      <div className="wrap flex min-h-[min(580px,76svh)] flex-col justify-end pb-10 pt-[calc(var(--nav-h)+48px)] md:min-h-[min(760px,92svh)] md:justify-center md:pb-24">
+        <p className="kicker rise text-silver">Grupo empresarial · Paraguay</p>
+        <h1 className="display rise mt-5 max-w-[13ch] text-[2.4rem] sm:text-[3.2rem] lg:text-[4.4rem]" style={{ animationDelay: "80ms" }}>
+          Un grupo. Múltiples soluciones.
         </h1>
-        <p className="rise mt-5 max-w-[34ch] text-lg leading-relaxed text-white/80 md:text-xl" style={{ animationDelay: "160ms" }}>
-          Soluciones empresariales que transforman ideas en resultados.
+        <p className="lead rise mt-5 max-w-[40ch] text-white/75" style={{ animationDelay: "160ms" }}>
+          Soluciones integrales para el crecimiento y funcionamiento de tu empresa.
         </p>
-        <div className="rise mt-8 flex flex-col gap-3 sm:flex-row" style={{ animationDelay: "240ms" }}>
-          <a href="#soluciones" className="btn btn-light min-h-[52px] px-6">
+        <div className="rise mt-8 flex flex-col gap-3 min-[460px]:flex-row" style={{ animationDelay: "240ms" }}>
+          <a href="#soluciones" className="btn btn-light">
             Conocé nuestras soluciones <ArrowRight className="arrow size-4" />
           </a>
-          <PresentationButton className="btn btn-ghost min-h-[52px] px-6" />
+          <QuoteButton className="btn btn-ghost">Solicitar presupuesto</QuoteButton>
         </div>
       </div>
-      <p className="sr-only">Imagen de arquitectura corporativa con fines ilustrativos.</p>
+
+      {/* Datos verificables, sin cifras inventadas */}
+      <div className="relative border-t border-white/10 bg-ink/70 backdrop-blur-sm">
+        <dl className="wrap grid divide-y divide-white/10 sm:grid-cols-3 sm:divide-x sm:divide-y-0">
+          {facts.map((f, i) => (
+            <div key={f.label} className={`flex items-baseline justify-between gap-4 py-3.5 sm:block sm:py-6 ${i ? "sm:pl-8" : ""}`}>
+              <dt className="text-[11px] font-semibold uppercase tracking-[0.14em] text-white/45">{f.label}</dt>
+              <dd className="text-right text-[0.92rem] font-semibold text-white sm:mt-1.5 sm:text-left sm:text-base">{f.value}</dd>
+            </div>
+          ))}
+        </dl>
+      </div>
     </section>
   );
 }
