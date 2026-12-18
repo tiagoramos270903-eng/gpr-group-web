@@ -3,7 +3,7 @@ import { QuoteButton } from "@/components/quote/QuoteProvider";
 import { ArrowRight } from "lucide-react";
 
 const steps = [
-  { title: "Contanos qué necesitás", text: "Completá el formulario con el servicio, tu empresa y lo que buscás. Lleva un par de minutos." },
+  { title: "Contanos qué necesitás", text: "Elegí el servicio y dejá tu nombre. Lleva menos de un minuto." },
   { title: "Preparamos tu propuesta", text: "Revisamos el pedido y, si hace falta, coordinamos una visita o una llamada para ajustar detalles." },
   { title: "Recibí tu presupuesto por WhatsApp", text: "Te enviamos el detalle por el mismo chat para que lo evalúes y decidas con tranquilidad." },
 ];

@@ -1,7 +1,9 @@
 import Image from "next/image";
-import { ArrowRight } from "lucide-react";
+import { ArrowRight, BriefcaseBusiness, MapPin, Users } from "lucide-react";
 import { facts } from "@/config/site";
 import { QuoteButton } from "@/components/quote/QuoteProvider";
+
+const factIcon = { empresas: BriefcaseBusiness, clientes: Users, cobertura: MapPin };
 
 export function Hero() {
   return (
@@ -30,15 +32,19 @@ export function Hero() {
         </div>
       </div>
 
-      {/* Datos verificables, sin cifras inventadas */}
-      <div className="relative border-t border-white/10 bg-ink/70 backdrop-blur-sm">
-        <dl className="wrap grid divide-y divide-white/10 sm:grid-cols-3 sm:divide-x sm:divide-y-0">
-          {facts.map((f, i) => (
-            <div key={f.label} className={`flex items-baseline justify-between gap-4 py-3.5 sm:block sm:py-6 ${i ? "sm:pl-8" : ""}`}>
-              <dt className="text-[11px] font-semibold uppercase tracking-[0.14em] text-white/45">{f.label}</dt>
-              <dd className="text-right text-[0.92rem] font-semibold text-white sm:mt-1.5 sm:text-left sm:text-base">{f.value}</dd>
-            </div>
-          ))}
+      {/* Cifras del grupo */}
+      <div className="relative border-t border-white/10 bg-ink/75 backdrop-blur-sm">
+        <dl className="wrap grid grid-cols-3 divide-x divide-white/10">
+          {facts.map((f) => {
+            const Icon = factIcon[f.icon];
+            return (
+              <div key={f.label} className="flex flex-col items-center py-5 text-center md:py-7">
+                <Icon className="size-6 text-white/80 md:size-7" strokeWidth={1.5} aria-hidden="true" />
+                <dt className="order-last mt-1.5 text-[13px] text-white/70 md:text-sm">{f.label}</dt>
+                <dd className="mt-2 text-[1.6rem] font-bold leading-none tracking-[-0.03em] md:text-[2.1rem]">{f.value}</dd>
+              </div>
+            );
+          })}
         </dl>
       </div>
     </section>

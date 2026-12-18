@@ -243,9 +243,12 @@ export const nav = [
   { label: "Contacto", href: "/#contacto" },
 ];
 
-/** Datos verificables que se muestran bajo la portada. Sin cifras inventadas. */
+/**
+ * Cifras de la portada, confirmadas por Tiago.
+ * Si cambian, se editan acá (icon: "empresas" | "clientes" | "cobertura").
+ */
 export const facts = [
-  { label: "Unidades de negocio", value: "Servi Plus · Webnex" },
-  { label: "Cobertura", value: "Asunción · Ciudad del Este" },
-  { label: "Presupuestos", value: "A medida, por WhatsApp" },
-];
+  { icon: "empresas", value: "+7", label: "Empresas" },
+  { icon: "clientes", value: "+100", label: "Clientes" },
+  { icon: "cobertura", value: "Todo", label: "Paraguay" },
+] as const;

@@ -145,7 +145,7 @@ export default function ServiPlusPage() {
         id="contacto-servi"
         preset="servi-plus"
         title="Contanos qué lugar hay que mantener."
-        text="Completá la solicitud en un par de minutos y recibí la propuesta por WhatsApp."
+        text="Elegí qué necesitás y recibí la propuesta por WhatsApp."
       />
     </>
   );
