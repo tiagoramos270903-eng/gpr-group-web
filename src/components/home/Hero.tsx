@@ -48,7 +48,7 @@ export function Hero() {
       </div>
 
       {/* Indicadores: directamente sobre el fondo, separados por líneas finas */}
-      <div className="rise wrap" style={{ animationDelay: "420ms" }}>
+      <div className="rise wrap pb-12 md:pb-16" style={{ animationDelay: "420ms" }}>
         <dl className="mx-auto grid max-w-[880px] grid-cols-3">
           {facts.map((f, i) => {
             const Icon = factIcon[f.icon];
@@ -68,26 +68,6 @@ export function Hero() {
         </dl>
       </div>
 
-      {/* Transición hacia Nuestras soluciones: degradado + línea curva plateada */}
-      <div aria-hidden="true" className="relative mt-7 h-14 bg-[linear-gradient(180deg,#101113_0%,#1c1d20_35%,#4b4d51_68%,#a9abaf_100%)] md:mt-6 md:h-24">
-        <svg viewBox="0 0 1000 100" preserveAspectRatio="none" className="absolute inset-0 h-full w-full">
-          <defs>
-            <linearGradient id="hero-line" x1="0" x2="1" y1="0" y2="0">
-              <stop offset="0" stopColor="#ffffff" stopOpacity="0" />
-              <stop offset="0.25" stopColor="#d9dade" stopOpacity="0.75" />
-              <stop offset="0.5" stopColor="#ffffff" stopOpacity="1" />
-              <stop offset="0.75" stopColor="#d9dade" stopOpacity="0.75" />
-              <stop offset="1" stopColor="#ffffff" stopOpacity="0" />
-            </linearGradient>
-            <linearGradient id="hero-fill" x1="0" x2="0" y1="0" y2="1">
-              <stop offset="0" stopColor="#dcdde0" />
-              <stop offset="0.5" stopColor="#ececed" />
-            </linearGradient>
-          </defs>
-          <path d="M0,30 Q500,150 1000,30 L1000,100 L0,100 Z" fill="url(#hero-fill)" />
-          <path d="M0,30 Q500,150 1000,30" fill="none" stroke="url(#hero-line)" strokeWidth="1.25" vectorEffect="non-scaling-stroke" />
-        </svg>
-      </div>
     </section>
   );
 }
