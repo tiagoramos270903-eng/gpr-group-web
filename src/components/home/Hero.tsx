@@ -7,7 +7,7 @@ const factIcon = { empresas: Layers, clientes: Users, cobertura: MapPin };
 
 export function Hero() {
   return (
-    <section className="relative isolate overflow-hidden bg-ink text-white">
+    <section className="relative isolate flex min-h-[100svh] flex-col overflow-hidden bg-ink text-white">
       {/* Imagen conceptual: no es una sede real del grupo */}
       <div className="absolute inset-0 -z-10 overflow-hidden md:bottom-[200px]">
         {/* Celular: vista amplia del edificio, ocupa la parte superior y se funde con el fondo */}
@@ -48,7 +48,7 @@ export function Hero() {
       </div>
 
       {/* Indicadores: directamente sobre el fondo, separados por líneas finas */}
-      <div className="rise wrap pb-12 md:pb-16" style={{ animationDelay: "420ms" }}>
+      <div className="rise wrap mt-auto pb-12 md:pb-16" style={{ animationDelay: "420ms" }}>
         <dl className="mx-auto grid max-w-[880px] grid-cols-3">
           {facts.map((f, i) => {
             const Icon = factIcon[f.icon];
