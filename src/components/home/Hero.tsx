@@ -24,20 +24,20 @@ export function Hero() {
         <div className="absolute inset-x-0 bottom-0 hidden h-2/5 bg-gradient-to-t from-ink via-ink/60 to-transparent md:block" />
       </div>
 
-      <div className="wrap pb-10 pt-[calc(var(--nav-h)+36px)] md:pb-16 md:pt-[calc(var(--nav-h)+110px)]">
+      <div className="wrap my-auto pb-[clamp(2rem,6svh,4.5rem)] pt-[calc(var(--nav-h)+clamp(1.75rem,5svh,4rem))] md:pb-16 md:pt-[calc(var(--nav-h)+110px)]">
         <p className="kicker rise text-white/80 max-[359px]:text-[0.66rem] max-[359px]:tracking-[0.1em]">Holding empresarial · Paraguay</p>
         <h1
-          className="rise mt-5 text-[clamp(2.5rem,11vw,2.75rem)] font-semibold leading-[1.05] tracking-[-0.03em] md:mt-6 md:text-[4.25rem] lg:text-[4.75rem]"
+          className="rise mt-[clamp(1rem,2.6svh,1.75rem)] text-[clamp(2.5rem,11vw,2.75rem)] font-semibold leading-[1.05] tracking-[-0.03em] md:mt-6 md:text-[4.25rem] lg:text-[4.75rem]"
           style={{ animationDelay: "90ms" }}
         >
           Un grupo.
           <br />
           Múltiples <span className="silver-text">soluciones.</span>
         </h1>
-        <p className="rise mt-5 max-w-[30ch] text-base leading-[1.5] text-white/80 md:mt-6 md:max-w-[40ch] md:text-lg" style={{ animationDelay: "180ms" }}>
+        <p className="rise mt-[clamp(1rem,2.6svh,1.75rem)] max-w-[30ch] text-base leading-[1.5] text-white/80 md:mt-6 md:max-w-[40ch] md:text-lg" style={{ animationDelay: "180ms" }}>
           Desarrollamos, gestionamos e impulsamos marcas y servicios que generan valor real en Paraguay.
         </p>
-        <div className="rise mt-8 flex flex-col gap-3 min-[480px]:flex-row md:mt-9" style={{ animationDelay: "270ms" }}>
+        <div className="rise mt-[clamp(1.75rem,4.2svh,3rem)] flex flex-col gap-3 min-[480px]:flex-row md:mt-9" style={{ animationDelay: "270ms" }}>
           <a href="#soluciones" className="btn btn-light h-12 min-h-12 rounded-[6px]! min-[480px]:px-6">
             Conocé nuestras soluciones <ArrowRight className="arrow size-4" strokeWidth={1.75} />
           </a>
@@ -48,7 +48,7 @@ export function Hero() {
       </div>
 
       {/* Indicadores: directamente sobre el fondo, separados por líneas finas */}
-      <div className="rise wrap mt-auto pb-12 md:pb-16" style={{ animationDelay: "420ms" }}>
+      <div className="rise wrap pb-[clamp(2.5rem,6svh,4.5rem)] md:pb-16" style={{ animationDelay: "420ms" }}>
         <dl className="mx-auto grid max-w-[880px] grid-cols-3">
           {facts.map((f, i) => {
             const Icon = factIcon[f.icon];
