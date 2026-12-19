@@ -1,118 +1,128 @@
+"use client";
 import Image from "next/image";
-import Link from "@/components/ui/AppLink";
-import { ArrowRight, Circle } from "lucide-react";
-import { units } from "@/config/site";
-import { UnitLogo } from "@/components/ui/Logo";
+import type { CSSProperties } from "react";
+import {
+  ArrowRight, BrushCleaning, ChartColumnIncreasing, CreditCard, Laptop, Layers, Leaf, ShoppingCart, Bug, WavesLadder, type LucideIcon,
+} from "lucide-react";
+import { Slashes } from "@/components/ui/Logo";
 import { Reveal } from "@/components/ui/Reveal";
-import { Laptop, Phone } from "@/components/ui/Devices";
-import { serviceIcon } from "@/components/ui/icons";
-import { QuoteButton } from "@/components/quote/QuoteProvider";
+import { useQuote } from "@/components/quote/QuoteProvider";
 
-const [servi, web] = units;
+type Card = {
+  unit: "servi-plus" | "webnex";
+  name: string;
+  tag: string;
+  text: string;
+  image: string;
+  imageAlt: string;
+  focus: string;
+  accent: string;
+  accentLight: string;
+  tint: string;
+  services: { label: string; Icon: LucideIcon }[];
+};
 
-function ServiceList({ items, accent, dark }: { items: string[]; accent: string; dark?: boolean }) {
-  return (
-    <ul className={`mt-7 border-t ${dark ? "border-white/10" : "border-line"}`}>
-      {items.map((s) => {
-        const Icon = serviceIcon[s] ?? Circle;
-        return (
-          <li key={s} className={`flex min-h-[52px] items-center gap-3.5 border-b text-[0.95rem] font-medium ${dark ? "border-white/10 text-white" : "border-line text-ink"}`}>
-            <Icon className="size-[18px] shrink-0" strokeWidth={1.6} style={{ color: accent }} />
-            {s}
-          </li>
-        );
-      })}
-    </ul>
-  );
-}
+const cards: Card[] = [
+  {
+    unit: "servi-plus",
+    name: "SERVI PLUS",
+    tag: "Servicios integrales",
+    text: "Mantenimiento, limpieza y cuidado de espacios para hogares, empresas y comercios.",
+    image: "/images/card-servi.webp",
+    imageAlt: "Operario con uniforme de Servi Plus junto a una piscina y áreas verdes (imagen ilustrativa)",
+    focus: "38% 40%",
+    accent: "#2f8a4c",
+    accentLight: "#5fd17f",
+    tint: "#0b1f12",
+    services: [
+      { label: "Limpieza integral", Icon: BrushCleaning },
+      { label: "Jardinería y áreas verdes", Icon: Leaf },
+      { label: "Mantenimiento de piscinas", Icon: WavesLadder },
+      { label: "Fumigación y control de plagas", Icon: Bug },
+    ],
+  },
+  {
+    unit: "webnex",
+    name: "WEBNEX",
+    tag: "Páginas web y e\u2011commerce",
+    text: "Diseño y desarrollo de páginas web profesionales, tiendas online y soluciones digitales para tu negocio.",
+    image: "/images/card-web.webp",
+    imageAlt: "Laptop con una tienda online en pantalla (imagen ilustrativa)",
+    focus: "70% 50%",
+    accent: "#7b6cf6",
+    accentLight: "#a99ffb",
+    tint: "#170f2e",
+    services: [
+      { label: "Páginas web corporativas", Icon: Laptop },
+      { label: "Tiendas online", Icon: ShoppingCart },
+      { label: "Integración de medios de pago", Icon: CreditCard },
+      { label: "Soluciones digitales", Icon: ChartColumnIncreasing },
+    ],
+  },
+];
 
 export function Solutions() {
+  const { open } = useQuote();
   return (
-    <section id="soluciones" className="bg-white">
-      <div className="wrap pb-12 pt-16 md:pb-16 md:pt-28">
-        <Reveal className="grid gap-4 md:grid-cols-[1fr_1fr] md:items-end md:gap-12">
-          <div>
-            <p className="kicker text-mute">Nuestras soluciones</p>
-            <h2 className="h2 mt-4 max-w-[18ch] text-ink">Dos unidades especializadas, un solo interlocutor.</h2>
-          </div>
-          <p className="lead max-w-[46ch] text-mute md:justify-self-end">
-            Servi Plus se ocupa de que tus instalaciones funcionen. Webnex, de que tu empresa se vea y trabaje bien en internet.
-          </p>
+    <section id="soluciones" className="bg-[linear-gradient(180deg,#ececed_0%,#f6f6f7_160px,#ffffff_100%)] pb-16 pt-6 md:pb-24 md:pt-10">
+      <div className="mx-auto w-full max-w-[1120px] px-4 min-[400px]:px-5 md:px-8">
+        <Reveal className="text-center">
+          <h2 className="flex items-center justify-center gap-3 text-[0.95rem] font-bold uppercase tracking-[0.32em] text-ink md:gap-4 md:text-[1.35rem]">
+            <Slashes color="#101113" className="h-[1.05em] w-auto" />
+            Nuestras soluciones
+          </h2>
+          <p className="mt-2.5 text-[0.95rem] text-[#3b3e44] md:mt-3 md:text-lg">Dos áreas clave para tu hogar, empresa o negocio.</p>
+        </Reveal>
+
+        <div className="mt-7 grid grid-cols-2 gap-2.5 min-[400px]:gap-3 md:mt-12 md:gap-6">
+          {cards.map((c, i) => (
+            <Reveal key={c.unit} delay={i * 110} className="h-full">
+              <button
+                type="button"
+                onClick={() => open(c.unit)}
+                aria-haspopup="dialog"
+                aria-label={`Solicitar presupuesto de ${c.name === "WEBNEX" ? "Webnex" : "Servi Plus"}`}
+                className="solution-card group relative flex h-full w-full flex-col overflow-hidden rounded-[14px] text-left text-white md:rounded-[18px]"
+                style={{ "--accent": c.accent, "--accent-light": c.accentLight, background: `linear-gradient(180deg, #0c0d0f 0%, ${c.tint} 100%)` } as CSSProperties}
+              >
+                <div className="relative aspect-[4/3] w-full overflow-hidden md:aspect-[16/8]">
+                  <Image src={c.image} alt={c.imageAlt} fill sizes="(min-width: 768px) 540px, 50vw" className="object-cover transition-transform duration-500 ease-[var(--ease-soft)] group-hover:scale-[1.03]" style={{ objectPosition: c.focus }} />
+                  <div className="absolute inset-x-0 bottom-0 h-3/5" style={{ background: `linear-gradient(180deg, transparent 0%, #0c0d0fcc 55%, #0c0d0f 100%)` }} />
+                </div>
+
+                <div className="relative -mt-7 flex flex-1 flex-col px-3 pb-3.5 min-[400px]:px-3.5 md:-mt-10 md:px-7 md:pb-7">
+                  <p className="flex items-center gap-1.5 text-[1.05rem] font-extrabold leading-none tracking-[-0.02em] min-[400px]:text-[1.15rem] md:gap-2.5 md:text-[2rem]">
+                    <Slashes color={c.accentLight} className="h-[0.9em] w-auto shrink-0" />
+                    {c.name}
+                  </p>
+                  <span className="mt-2.5 self-start rounded-full border px-2.5 py-1 text-[11px] font-semibold leading-tight min-[400px]:text-[12px] md:mt-4 md:px-3.5 md:py-1.5 md:text-[15px]" style={{ borderColor: c.accentLight, background: `color-mix(in srgb, ${c.accent} 22%, transparent)` }}>
+                    {c.tag}
+                  </span>
+                  <p className="mt-2.5 text-[12.5px] leading-[1.45] text-white/80 min-[400px]:text-[13px] md:mt-4 md:text-[1.05rem]">{c.text}</p>
+
+                  <ul className="mt-auto grid grid-cols-2 gap-px border-t border-white/12 pt-3 md:grid-cols-4 md:pt-5" aria-label={`Servicios de ${c.name}`}>
+                    {c.services.map(({ label, Icon }, k) => (
+                      <li key={label} className={`flex flex-col items-center gap-1.5 px-1 py-2 text-center md:py-1 ${k % 2 ? "border-l border-white/12" : ""} ${k > 1 ? "border-t border-white/12 md:border-t-0" : ""} ${k === 2 ? "md:border-l" : ""}`}>
+                        <Icon className="size-[22px] md:size-7" strokeWidth={1.4} style={{ color: "#fff" }} aria-hidden="true" />
+                        <span className="text-[11px] leading-tight text-white/85 min-[400px]:text-[11.5px] md:text-[13px]">{label}</span>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              </button>
+            </Reveal>
+          ))}
+        </div>
+
+        <Reveal className="mt-9 text-center md:mt-14">
+          <p className="text-[1.25rem] font-bold tracking-[-0.02em] text-ink md:text-[2rem]">¿Necesitás las dos soluciones?</p>
+          <button type="button" onClick={() => open("ambos")} aria-haspopup="dialog" className="both-btn mt-4 md:mt-6">
+            <span className="flex h-[52px] items-center justify-center gap-3 rounded-[11px] bg-[#0c0d0f] px-6 text-[1rem] font-semibold text-white md:h-[60px] md:px-9 md:text-[1.15rem]">
+              <Layers className="size-5 shrink-0" strokeWidth={1.5} /> Solicitar ambos servicios <ArrowRight className="size-5 shrink-0 transition-transform duration-300 group-hover:translate-x-1" strokeWidth={1.75} />
+            </span>
+          </button>
         </Reveal>
       </div>
-
-      {/* 01 · Servi Plus */}
-      <article className="wrap grid gap-9 pb-16 md:pb-28 lg:grid-cols-12 lg:items-center lg:gap-12" aria-labelledby="sol-servi">
-        <Reveal className="grid grid-cols-2 gap-2 sm:gap-3 lg:col-span-7">
-          <div className="relative col-span-2 aspect-[16/10] overflow-hidden bg-paper">
-            <Image src={servi.image} alt={servi.imageAlt} fill sizes="(min-width: 1024px) 55vw, 100vw" className="object-cover" />
-          </div>
-          <div className="relative aspect-[4/3] overflow-hidden bg-paper">
-            <Image src="/images/jardineria.webp" alt="Jardín corporativo con césped recién cortado" fill sizes="(min-width: 1024px) 27vw, 50vw" className="object-cover" />
-          </div>
-          <div className="relative aspect-[4/3] overflow-hidden bg-paper">
-            <Image src="/images/piscinas.webp" alt="Piscina moderna con agua limpia" fill sizes="(min-width: 1024px) 27vw, 50vw" className="object-cover" />
-          </div>
-        </Reveal>
-
-        <Reveal delay={100} className="lg:col-span-5">
-          <p className="flex items-center gap-3 text-sm font-semibold text-mute">
-            <span className="tabular-nums text-ink">01</span>
-            <span className="h-px w-8 bg-line" />
-            Mantenimiento de instalaciones
-          </p>
-          <h3 id="sol-servi" className="mt-5">
-            <UnitLogo unit="servi-plus" className="text-[1.7rem] md:text-[2rem]" />
-          </h3>
-          <p className="mt-4 max-w-[44ch] text-[1.02rem] leading-relaxed text-[#45484e]">{servi.summary}</p>
-          <ServiceList items={servi.services} accent={servi.accent} />
-          <div className="mt-8 flex flex-wrap items-center gap-x-6 gap-y-2">
-            <Link href={servi.href} className="btn btn-dark">
-              Conocer Servi Plus <ArrowRight className="arrow size-4" />
-            </Link>
-            <QuoteButton preset="servi-plus" className="text-link text-sm text-ink">Pedir presupuesto</QuoteButton>
-          </div>
-        </Reveal>
-      </article>
-
-      {/* 02 · Webnex */}
-      <article className="relative isolate overflow-hidden bg-ink text-white" aria-labelledby="sol-web">
-        <div className="pointer-events-none absolute inset-0 -z-10 bg-[radial-gradient(60%_60%_at_80%_40%,rgba(123,108,246,0.16),transparent_70%)]" />
-        <div className="wrap grid gap-12 py-16 md:py-28 lg:grid-cols-12 lg:items-center lg:gap-12">
-          <Reveal className="lg:order-2 lg:col-span-7">
-            <figure>
-              <div className="relative pb-[9%] pr-[12%] sm:pr-[14%]">
-                <Laptop src={web.image} alt="Sitio web de Webnex abierto en una laptop" sizes="(min-width: 1024px) 50vw, 90vw" />
-                <div className="absolute bottom-0 right-0 w-[26%] min-w-[96px] max-w-[190px]">
-                  <Phone src="/images/webnex-phone.webp" alt="Demo de página web para una empresa de limpieza, vista en celular" sizes="190px" />
-                </div>
-              </div>
-              <figcaption className="mt-5 text-xs leading-relaxed text-white/45">
-                Laptop: sitio de Webnex. Celular: demo de diseño para el rubro limpieza (marca ficticia).
-              </figcaption>
-            </figure>
-          </Reveal>
-
-          <Reveal delay={100} className="lg:order-1 lg:col-span-5">
-            <p className="flex items-center gap-3 text-sm font-semibold text-white/55">
-              <span className="tabular-nums text-white">02</span>
-              <span className="h-px w-8 bg-white/20" />
-              Desarrollo web y soluciones digitales
-            </p>
-            <h3 id="sol-web" className="mt-5">
-              <UnitLogo unit="webnex" tone="light" className="text-[1.7rem] md:text-[2rem]" />
-            </h3>
-            <p className="mt-4 max-w-[44ch] text-[1.02rem] leading-relaxed text-white/70">{web.summary}</p>
-            <ServiceList items={web.services} accent="var(--color-webnex-light)" dark />
-            <div className="mt-8 flex flex-wrap items-center gap-x-6 gap-y-2">
-              <Link href={web.href} className="btn btn-light">
-                Conocer Webnex <ArrowRight className="arrow size-4" />
-              </Link>
-              <QuoteButton preset="webnex" className="text-link text-sm text-white">Pedir presupuesto</QuoteButton>
-            </div>
-          </Reveal>
-        </div>
-      </article>
     </section>
   );
 }

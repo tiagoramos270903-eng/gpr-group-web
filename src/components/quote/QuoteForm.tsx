@@ -1,11 +1,11 @@
 "use client";
 import { useEffect, useId, useMemo, useRef, useState } from "react";
 import { Check, Copy } from "lucide-react";
-import { buildMessage, emptyQuote, serviceGroups, serviceKey, type QuoteData, type ServiceChoice } from "@/config/quote";
+import { buildMessage, emptyQuote, serviceGroups, serviceKey, unitsForPreset, type QuoteData, type ServiceChoice, type UnitId } from "@/config/quote";
 import { hasWhatsapp, whatsappLink } from "@/config/site";
 import { WhatsappIcon } from "@/components/ui/WhatsappIcon";
 
-const STORAGE = "gpr-quote-v3";
+const STORAGE = "gpr-quote-v4";
 const SYNC = "gpr-quote-sync";
 const ACCENT = { "servi-plus": "var(--color-servi)", webnex: "var(--color-webnex)" };
 
@@ -13,7 +13,7 @@ type Errors = { services?: string; name?: string };
 
 function validate(d: QuoteData): Errors {
   const e: Errors = {};
-  if (!d.services.length && d.description.trim().length < 5) e.services = "Elegí al menos una opción o contanos qué necesitás.";
+  if (!d.units.length && d.description.trim().length < 5) e.services = "Elegí Servi Plus, Webnex o las dos, o contanos qué necesitás.";
   if (d.name.trim().length < 2) e.name = "Escribí tu nombre.";
   return e;
 }
@@ -34,12 +34,14 @@ export function QuoteForm({ preset, variant = "inline", titleId }: { preset?: Se
       const raw = sessionStorage.getItem(STORAGE);
       if (raw) {
         const d = { ...emptyQuote, ...JSON.parse(raw) } as QuoteData;
+        if (preset && preset !== "otra") d.units = unitsForPreset(preset);
         setData(d);
         if (d.company || d.city) setMore(true);
       }
+      else if (preset && preset !== "otra") setData({ ...emptyQuote, units: unitsForPreset(preset) });
     } catch {}
     setReady(true);
-  }, []);
+  }, [preset]);
 
   // Guarda y comparte el borrador con el otro formulario (ventana o sección Contacto).
   const instance = useId();
@@ -61,10 +63,10 @@ export function QuoteForm({ preset, variant = "inline", titleId }: { preset?: Se
     return () => window.removeEventListener(SYNC, onSync);
   }, [instance]);
 
-  const groups = preset === "webnex" ? [...serviceGroups].reverse() : serviceGroups;
   const message = useMemo(() => buildMessage(data), [data]);
   const link = whatsappLink(message);
   const set = (v: Partial<QuoteData>) => { setData((d) => ({ ...d, ...v })); setErrors({}); };
+  const toggleUnit = (u: UnitId) => set({ units: data.units.includes(u) ? data.units.filter((x) => x !== u) : [...data.units, u] });
   const toggle = (k: string) => set({ services: data.services.includes(k) ? data.services.filter((x) => x !== k) : [...data.services, k] });
 
   const check = () => {
@@ -110,28 +112,52 @@ export function QuoteForm({ preset, variant = "inline", titleId }: { preset?: Se
         <h3 id={titleId} tabIndex={-1} className="text-[1.35rem] font-bold leading-tight tracking-[-0.02em] text-ink outline-none md:text-[1.6rem]">
           ¿Qué necesitás?
         </h3>
-        <p className="mt-1.5 text-sm text-mute">Tocá una o varias opciones. Los detalles los vemos por WhatsApp.</p>
+        <p className="mt-1.5 text-sm text-mute">Elegí una empresa o las dos. Los detalles los vemos por WhatsApp.</p>
 
-        <div className="mt-5 space-y-5">
-          {groups.map((g) => (
-            <fieldset key={g.unit}>
-              <legend className="mb-2.5 flex items-center gap-2 text-xs font-bold uppercase tracking-[0.14em] text-ink">
-                <span className="h-3 w-[3px]" style={{ background: ACCENT[g.unit] }} /> {g.name}
-              </legend>
-              <div className="flex flex-wrap gap-2">
-                {g.options.map((o) => {
-                  const k = serviceKey(g.name, o);
-                  const on = data.services.includes(k);
-                  return (
-                    <button key={k} type="button" className="chip" aria-pressed={on} onClick={() => toggle(k)}>
-                      {on && <Check className="size-3.5" strokeWidth={3} />}{o}
-                    </button>
-                  );
-                })}
-              </div>
-            </fieldset>
-          ))}
+        <div className="mt-5 grid gap-2.5 sm:grid-cols-2" role="group" aria-label="Empresa">
+          {serviceGroups.map((g) => {
+            const on = data.units.includes(g.unit);
+            return (
+              <button
+                key={g.unit} type="button" aria-pressed={on} onClick={() => toggleUnit(g.unit)}
+                className="flex min-h-[68px] items-center gap-3 rounded-[6px] border p-3.5 text-left transition-[border-color,background-color,box-shadow] duration-200"
+                style={on ? { borderColor: ACCENT[g.unit], background: `color-mix(in srgb, ${ACCENT[g.unit]} 7%, white)`, boxShadow: `0 0 0 1px ${ACCENT[g.unit]}` } : { borderColor: "#d6d6d6" }}
+              >
+                <span className="grid size-5 shrink-0 place-items-center rounded-[4px] border text-white" style={on ? { background: ACCENT[g.unit], borderColor: ACCENT[g.unit] } : { borderColor: "#bdbdbd" }}>
+                  {on && <Check className="size-3.5" strokeWidth={3} />}
+                </span>
+                <span className="min-w-0">
+                  <span className="block font-bold text-ink">{g.name}</span>
+                  <span className="block text-[13px] leading-snug text-mute">{g.text}</span>
+                </span>
+              </button>
+            );
+          })}
         </div>
+
+        {serviceGroups.some((g) => data.units.includes(g.unit)) && (
+          <div className="mt-5 space-y-4">
+            <p className="text-sm font-semibold text-ink">¿Qué servicio? <span className="font-normal text-mute">Opcional</span></p>
+            {serviceGroups.filter((g) => data.units.includes(g.unit)).map((g) => (
+              <fieldset key={g.unit}>
+                <legend className="mb-2 flex items-center gap-2 text-xs font-bold uppercase tracking-[0.14em] text-ink">
+                  <span className="h-3 w-[3px]" style={{ background: ACCENT[g.unit] }} /> {g.name}
+                </legend>
+                <div className="flex flex-wrap gap-2">
+                  {g.options.map((o) => {
+                    const k = serviceKey(g.name, o);
+                    const on = data.services.includes(k);
+                    return (
+                      <button key={k} type="button" className="chip" aria-pressed={on} onClick={() => toggle(k)}>
+                        {on && <Check className="size-3.5" strokeWidth={3} />}{o}
+                      </button>
+                    );
+                  })}
+                </div>
+              </fieldset>
+            ))}
+          </div>
+        )}
         {errors.services && <p data-error role="alert" className="mt-3 text-[13px] font-semibold text-[#b3261e]">{errors.services}</p>}
 
         <div className="mt-6 grid gap-4 border-t border-line pt-6">

@@ -135,3 +135,28 @@ textarea.field { min-height: 112px; resize: vertical; line-height: 1.5; }
 }
 @keyframes nudge { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(5px); } }
 .nudge { animation: nudge 2.4s ease-in-out infinite; }
+
+/* Tarjetas de soluciones */
+.solution-card {
+  border: 1px solid color-mix(in srgb, var(--accent) 45%, transparent);
+  box-shadow: 0 14px 30px -18px color-mix(in srgb, var(--accent) 70%, transparent), inset 0 -1px 0 color-mix(in srgb, var(--accent-light) 60%, transparent);
+  transition: transform .25s var(--ease-soft), box-shadow .25s var(--ease-soft), border-color .25s var(--ease-soft);
+}
+.solution-card:hover, .solution-card:focus-visible {
+  transform: translateY(-3px);
+  border-color: var(--accent-light);
+  box-shadow: 0 20px 36px -18px color-mix(in srgb, var(--accent) 90%, transparent), inset 0 -2px 0 var(--accent-light);
+}
+.solution-card:active { transform: translateY(-1px); }
+.solution-card:focus-visible { outline: 2px solid var(--accent-light); outline-offset: 3px; }
+
+/* Botón "ambos servicios": borde verde → violeta */
+.both-btn {
+  display: inline-block; padding: 1.5px; border-radius: 12.5px;
+  background: linear-gradient(90deg, #5fd17f, #7b6cf6);
+  box-shadow: -8px 6px 22px -10px rgba(95, 209, 127, 0.55), 8px 6px 22px -10px rgba(123, 108, 246, 0.6);
+  transition: transform .25s var(--ease-soft), box-shadow .25s var(--ease-soft);
+}
+.both-btn:hover { transform: translateY(-2px); box-shadow: -10px 8px 26px -10px rgba(95, 209, 127, 0.7), 10px 8px 26px -10px rgba(123, 108, 246, 0.75); }
+.both-btn:hover svg:last-child { transform: translateX(3px); }
+.both-btn svg:last-child { transition: transform .3s var(--ease-soft); }

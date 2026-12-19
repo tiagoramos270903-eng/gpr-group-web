@@ -77,8 +77,8 @@ export const units: Unit[] = [
     services: [
       "Páginas web corporativas",
       "Tiendas online",
-      "Rediseño y mantenimiento web",
-      "Soluciones digitales personalizadas",
+      "Integración de medios de pago",
+      "Soluciones digitales",
     ],
   },
 ];
